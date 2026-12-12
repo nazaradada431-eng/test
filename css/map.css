@@ -558,3 +558,9 @@ svg.map {
     object-fit: contain;
   }
 }
+
+/* PostgreSQL objects */
+.hide-signs .db-sign,
+.hide-shelters .db-shelter,
+.hide-obstacles .db-obstacle,
+.hide-obstacles .db-pending { display: none; }

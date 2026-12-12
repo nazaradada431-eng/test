@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafePoint — Адмін-панель</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:#10284d;color:white;padding:20px max(20px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header h1{font-size:20px;margin:0}a{color:inherit}.wrap{max-width:1050px;margin:28px auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .muted{color:#64748b;font-size:13px}.count{background:#e4edff;color:#17417b;padding:5px 10px;border-radius:20px;font-weight:700}
+    .list{display:grid;gap:12px}.item{background:white;border:1px solid #dce4ef;border-radius:14px;padding:18px;box-shadow:0 4px 14px #14294a0a}
+    .item h2{font-size:17px;margin:0 0 6px}.meta{color:#64748b;font-size:13px;margin:5px 0 14px}.coords{font-variant-numeric:tabular-nums}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}.approve{background:#15803d;color:white}.reject{background:#fee2e2;color:#991b1b}.back{background:#ffffff20;color:white;text-decoration:none;padding:8px 12px;border-radius:8px}
+    .empty,.error{background:white;border:1px solid #dce4ef;border-radius:14px;padding:24px;color:#64748b}.error{color:#991b1b}.loading{color:#64748b}
+  </style>
+</head>
+<body>
+  <header><h1>SafePoint · Адмін-панель</h1><a class="back" href="/">Повернутися на карту</a></header>
+  <main class="wrap">
+    <div class="top"><div><h2 style="margin:0">Заявки на перешкоди</h2><div class="muted">Перевірте інформацію та вирішіть, чи показувати перешкоду всім користувачам.</div></div><span class="count" id="count">Завантаження…</span></div>
+    <section class="list" id="list"><p class="loading">Завантаження заявок…</p></section>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>

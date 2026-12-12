@@ -135,7 +135,7 @@
     host.appendChild(zoom);
     const filter = document.createElement('div');
     filter.className = 'map-filter';
-    filter.innerHTML = [['signs', 'Знаки'], ['shelters', 'Укриття'], ['lm', 'Орієнтири'], ['blocked', 'Перекриття'], ['names', 'Вулиці']]
+    filter.innerHTML = [['signs', 'Знаки'], ['shelters', 'Укриття'], ['obstacles', 'Перешкоди'], ['lm', 'Орієнтири'], ['blocked', 'Перекриття'], ['names', 'Вулиці']]
       .map(([k, t]) => '<label><input type="checkbox" data-layer="' + k + '" checked>' + t + '</label>').join('');
     filter.addEventListener('change', ev => host.classList.toggle('hide-' + ev.target.dataset.layer, !ev.target.checked));
     host.appendChild(filter);
