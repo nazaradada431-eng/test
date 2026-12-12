@@ -1,0 +1,284 @@
+/* Елементи поверх карти, пошук, меню, вікна */
+
+.map-zoom {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #d9e2f0;
+  box-shadow: 0 4px 14px #10234b22;
+  right: auto;
+  top: auto;
+  left: 8px;
+  bottom: 8px;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.map-zoom button {
+  border: 0;
+  background: #f1f5fb;
+  color: #174ea6;
+  font-weight: 800;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.map-zoom button:last-child {
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.map-zoom button:hover {
+  background: #dce8fb;
+}
+
+.map-filter {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 7px;
+  background: #fffffff0;
+  border: 1px solid #d9e2f0;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #174ea6;
+}
+
+.map-filter label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+  cursor: pointer;
+}
+
+.map-filter input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.sp-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sp-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.sp-search div {
+  width: 100%;
+  font-size: 12px;
+}
+
+.sp-search div button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.sp-tools {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 3;
+}
+
+.sp-tools button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #174ea6;
+  font-size: 17px;
+}
+
+.sp-menu {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  width: 190px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #0003;
+  overflow: hidden;
+}
+
+.sp-menu button {
+  padding: 11px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.sp-menu[hidden],
+.sp-card[hidden],
+.sp-modal[hidden],
+.sp-sheet[hidden],
+.sp-route[hidden] {
+  display: none;
+}
+
+.sp-card,
+.sp-route {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.sp-card small {
+  display: block;
+  margin: 2px 0 8px;
+}
+
+.sp-card div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sp-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.sp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: #0007;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sp-modal>div {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.sp-modal p {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sp-sheet {
+  max-height: 180px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  margin-bottom: 8px;
+}
+
+.sp-sheet button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  padding: 9px 12px;
+}
+
+.sp-sheet small {
+  display: block;
+}
+
+.sp-sheet .grip {
+  position: sticky;
+  top: 0;
+  text-align: center;
+  touch-action: none;
+}
+
+.sp-sheet.full {
+  position: fixed;
+  inset: 0;
+  max-height: none;
+  z-index: 110;
+  margin: 0;
+  border-radius: 0;
+}
+
+#spSlot .sp-search {
+  margin: 8px 0 0;
+}
+
+.map-filter-btn {
+  display: none;
+}
+
+@media (max-width:1000px) {
+  .map-filter-btn {
+    display: block;
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 4;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #174ea6;
+    font-size: 17px;
+  }
+
+  .map-filter {
+    display: none;
+    top: 44px;
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .map-filter.open {
+    display: flex;
+  }
+}

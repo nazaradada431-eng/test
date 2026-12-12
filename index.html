@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d3b">
+<meta name="description" content="SafePoint — навігація до укриттів, що працює без інтернету">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SafePoint">
+<title>SafePoint — Resilient Shelter Network</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/navigator.css">
+<link rel="stylesheet" href="css/center.css">
+<link rel="stylesheet" href="css/research.css">
+<link rel="stylesheet" href="css/controls.css">
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo"><img class="logo-image" src="Logo/Logo.jpg" alt="SafePoint"><div>SafePoint<small>Resilient Shelter Network · прототип</small></div></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="sim" class="extra" hidden>Симуляція</button>
+      <button data-tab="doc" class="extra" hidden>Дослідження</button>
+    </nav>
+    <div class="world" id="world"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== Мешканець ===================== -->
+  <section class="view on" id="v-res">
+    <div class="res-grid">
+      <div>
+        <div class="mapinfo" id="mapInfo"></div>
+        <div class="mapbox" id="resMap"></div>
+        <div class="legend" id="resLegend"></div>
+        <div class="street-view panel" id="street"></div>
+      </div>
+      <div class="phone"><div class="screen" id="phone"></div></div>
+    </div>
+    <div class="demo-steps" id="demoSteps"></div>
+  </section>
+
+  <!-- ===================== Центр управління ===================== -->
+  <section class="view" id="v-ctr">
+    <div class="ctr-grid">
+      <div>
+        <div class="kpis" id="kpis"></div>
+        <h3>Черга проблем <small id="probCount"></small></h3>
+        <div class="probs" id="probs"></div>
+      </div>
+      <div>
+        <div class="layers" id="layers"></div>
+        <div class="mapbox" id="ctrMap"></div>
+        <div class="legend" id="ctrLegend"></div>
+      </div>
+      <div class="panel detail" id="detail"></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Реєстр укриттів</h3><div class="tablewrap" style="max-height:360px"><table class="t" id="shTable"></table></div></div>
+      <div class="panel"><h3>План розмітки та обслуговування</h3><div id="plan"></div></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Повідомлення від мешканців</h3><div id="inbox" class="tablewrap"></div></div>
+      <div class="panel"><h3>Журнал змін (аудит)</h3><ol class="log" id="log" reversed></ol></div>
+    </div>
+  </section>
+
+  <!-- ===================== Симуляція ===================== -->
+  <section class="view" id="v-sim">
+    <div class="sim-grid">
+      <div>
+        <div class="panel">
+          <h3>Сценарії</h3>
+          <div class="sclist" id="scList"></div>
+          <div class="row" style="margin-top:8px">
+            <label>Людей <select id="simN"><option>100</option><option selected>300</option><option>600</option></select></label>
+            <label>Швидкість <select id="simSpeed"><option value="20">×20</option><option value="60" selected>×60</option><option value="150">×150</option></select></label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn pri" id="simRun">▶ Запустити анімацію</button>
+            <button class="btn" id="simAll">Порахувати всі сценарії</button>
+          </div>
+          <p class="muted" style="font-size:12px;margin-top:10px">Агентна модель: кожна точка — мешканець. <span style="color:#2563eb">●</span> навігатор, <span style="color:#16a34a">●</span> фізична розмітка, <span style="color:#a855f7">●</span> телефон розрядився, <span style="color:#78716c">●</span> без системи. Сірий — дійшов, червоний — не дійшов за 30 хв або потрапив у неперевірене приміщення.</p>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <h3>Припущення моделі</h3>
+          <div id="assume" style="font-size:12px"></div>
+        </div>
+      </div>
+      <div>
+        <div class="counters" id="simCounters"></div>
+        <div class="mapbox" id="simMap"></div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Результати за сценаріями <small>(середнє з кількох прогонів по 300 людей)</small></h3>
+          <div style="overflow:auto"><table class="t" id="resTable"><tr><td class="muted">⏳ Рахую сценарії…</td></tr></table></div>
+          <h3 style="margin-top:16px">Дійшли до відкритого перевіреного укриття за ≤ 10 хв</h3>
+          <div class="bars" id="resBars"></div>
+          <h3 style="margin-top:16px">Абляції: внесок кожного механізму</h3>
+          <div style="overflow:auto"><table class="t" id="ablTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Дослідження ===================== -->
+  <section class="view" id="v-doc">
+    <article class="doc" id="doc"></article>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="install-hint" id="iosHint" hidden>
+  <b>Встановити SafePoint на iPhone:</b> натисніть <span class="ios-share">⎋ Поділитися</span> внизу Safari → «На початковий екран».
+  <button class="btn sm" id="iosHintClose">Зрозуміло</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/data-vinnytsia.js"></script>
+<script src="js/config.js"></script>
+<script src="js/research-text.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/voice-pack.js" onerror="void 0"></script>
+<script src="js/sim.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+<script src="js/install.js"></script>
+</body>
+</html>

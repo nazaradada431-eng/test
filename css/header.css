@@ -1,0 +1,266 @@
+/* Шапка і вкладки */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #101d3b;
+  color: #eaf0ff;
+  box-shadow: 0 2px 10px #0003;
+}
+
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 18px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: .2px;
+}
+
+.tg.install {
+  margin-left: auto;
+  font-weight: 700;
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.logo-image {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.logo small {
+  display: block;
+  color: #bac9e8;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+nav.tabs button {
+  background: transparent;
+  border: 0;
+  color: #d5e2ff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+nav.tabs button.on {
+  background: #eaf1ff;
+  color: #10234b;
+}
+
+.world {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tg {
+  border: 1px solid #405783;
+  background: #1b2d52;
+  color: #eaf0ff;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tg.off {
+  background: #5a1d1d;
+  border-color: #8a3030;
+}
+
+.tg.warn {
+  background: #5a4a12;
+  border-color: #8a7020;
+}
+
+.tg.plain {
+  background: transparent;
+}
+
+.world select,
+.world input[type=range] {
+  accent-color: #3b82f6;
+}
+
+.world label {
+  font-size: 12px;
+  color: #d5e2ff;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.install-hint {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 100;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 30px #0004;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.install-hint[hidden] {
+  display: none;
+}
+
+.ios-share {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+@media (max-width:1000px) {
+  .hd {
+    gap: 10px;
+  }
+
+  .world {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.tabs button[data-tab="ctr"] {
+    display: none !important;
+  }
+
+  header {
+    position: static;
+  }
+
+  .world::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width:680px) {
+  .hd {
+    padding: 9px 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  nav.tabs {
+    width: 100%;
+    overflow-x: auto;
+    gap: 5px;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+
+  nav.tabs button {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 9px 12px;
+  }
+
+  .world {
+    margin: 0;
+    gap: 6px;
+  }
+
+  .tg {
+    min-height: 40px;
+    padding: 7px 10px;
+  }
+}
+
+@media (max-width:640px) {
+  .hd {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 10px;
+    gap: 14px;
+  }
+
+  .hd .logo {
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .hd nav.tabs {
+    grid-row: 2;
+  }
+
+  .hd .tg.install {
+    grid-row: 3;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .logo small {
+    display: none;
+  }
+
+  nav.tabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav.tabs button {
+    white-space: nowrap;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .world {
+    padding-bottom: 2px;
+  }
+
+  .tg {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+
+  .world label {
+    white-space: nowrap;
+  }
+}
+
+@media (display-mode: standalone) {
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+}

@@ -1,0 +1,560 @@
+/* Карта: шари, позначки, легенда */
+
+.mapbox {
+  background: #ece6db;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+
+svg.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  transform-origin: center center;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.block {
+  fill: #dfe9f8;
+  stroke: #bdcde6;
+}
+
+.park {
+  fill: #cfe3c2;
+  stroke: #b7d1a6;
+}
+
+.river {
+  fill: none;
+  stroke: #9cc7e6;
+  stroke-width: 46;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.street {
+  stroke: #fff;
+  stroke-width: 11;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+
+.street.bridge {
+  stroke: #f1e5c8;
+  stroke-width: 9;
+}
+
+.street.unlit {
+  stroke-dasharray: 4 4;
+  stroke: #f7f7f1;
+}
+
+.street:hover {
+  stroke: #ffe9a8;
+}
+
+.slabel {
+  font-size: 12px;
+  fill: #7b7466;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.lm text {
+  font-size: 11px;
+  fill: #5b4f3b;
+  font-weight: 700;
+}
+
+.lm rect {
+  fill: #fff8e6;
+  stroke: #d9c79a;
+}
+
+.acc-x {
+  stroke: #9333ea;
+  stroke-width: 5;
+  stroke-dasharray: 6 5;
+  fill: none;
+  pointer-events: none;
+}
+
+.blk {
+  stroke: #dc2626;
+  stroke-width: 7;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+
+.blk-x {
+  fill: #dc2626;
+  font-weight: 900;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.gap {
+  fill: #ef4444;
+  opacity: .16;
+}
+
+.gap.acc {
+  fill: #9333ea;
+  opacity: .18;
+}
+
+.route {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .9;
+}
+
+.route.alt {
+  stroke: #64748b;
+  stroke-dasharray: 8 8;
+  stroke-width: 5;
+  opacity: .75;
+}
+
+.route.phys {
+  stroke: #16a34a;
+  stroke-width: 6;
+  stroke-dasharray: 2 9;
+}
+
+.route.plate {
+  stroke: #ea580c;
+}
+
+.sh circle.c {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.sh text {
+  fill: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.sh {
+  cursor: pointer;
+}
+
+.sh .ring {
+  fill: none;
+  stroke: #111;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.sh .lbl {
+  fill: #2b2b2b;
+  font-weight: 700;
+  text-anchor: start;
+  paint-order: stroke;
+  stroke: #ece6db;
+  stroke-width: 3px;
+  font-size: calc(11.5px * var(--lk,1));
+}
+
+.sg {
+  cursor: pointer;
+}
+
+.sg path {
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+.sg-code {
+  opacity: 0;
+  fill: #10234b;
+  font-size: 11px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+
+.sg:hover .sg-code {
+  opacity: 1;
+}
+
+.sg.ok path {
+  fill: #15803d;
+}
+
+.sg.dmg path {
+  fill: #dc2626;
+}
+
+.sg.ovl path {
+  fill: #7c3aed;
+}
+
+.sg.half path {
+  fill: #f59e0b;
+}
+
+.sg.sel path {
+  stroke: #111;
+  stroke-width: 2.5;
+}
+
+.you {
+  fill: #2563eb;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.you-pulse {
+  fill: #2563eb;
+  opacity: .25;
+  animation: pulse 1.6s infinite;
+}
+
+.guess {
+  fill: none;
+  stroke: #ea580c;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.mapbox.night {
+  background: #141a22;
+}
+
+.night .block {
+  fill: #232a33;
+  stroke: #2c343f;
+}
+
+.night .park {
+  fill: #1d2a20;
+}
+
+.night .street {
+  stroke: #3a434f;
+}
+
+.night .street.bridge {
+  stroke: #4a4436;
+}
+
+.night .river {
+  stroke: #1d3347;
+}
+
+.night .slabel {
+  fill: #5d6672;
+}
+
+.night .lm rect {
+  fill: #2a2f36;
+  stroke: #444;
+}
+
+.night .lm text {
+  fill: #aaa;
+}
+
+.night .sg.ok path {
+  fill: #7dff8a;
+  filter: drop-shadow(0 0 4px #7dff8a);
+}
+
+.night .sh .lbl {
+  fill: #ddd;
+  stroke: #141a22;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 2px 0;
+}
+
+.legend span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.osm .ground {
+  fill: #efebe3;
+}
+
+.osm .bld {
+  stroke-width: .8;
+  fill: #dce7f6;
+  stroke: #c2d1e7;
+}
+
+.osm .park {
+  fill: #d3e6c4;
+  stroke: none;
+}
+
+.osm .water {
+  fill: #a9cfe9;
+}
+
+.osm .street {
+  stroke: #fff;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.osm .street.major {
+  stroke-width: 13;
+  stroke: #fff3c4;
+}
+
+.osm .street.minor {
+  stroke-width: 8;
+}
+
+.osm .street.serv {
+  stroke-width: 5;
+}
+
+.osm .street.foot {
+  stroke-width: 2.6;
+  stroke: #fbfbf8;
+  stroke-dasharray: 5 3;
+}
+
+.osm .street.steps {
+  stroke-width: 3;
+  stroke: #c2410c;
+  stroke-dasharray: 2 2;
+}
+
+.osm .street.unlit {
+  stroke-dasharray: none;
+}
+
+.osm .slabel.osm {
+  font-size: 11px;
+  fill: #6b5f4b;
+  paint-order: stroke;
+  stroke: #efebe3;
+  stroke-width: 3px;
+}
+
+.osm .lm text {
+  font-size: 10.5px;
+  fill: #6b4f12;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+
+.osm .sh circle.c {
+  r: 11;
+}
+
+.osm .sh .lbl {
+  font-size: calc(11.5px * var(--lk,1));
+}
+
+.osm .acc-x,
+.osm .blk {
+  stroke-width: 5;
+}
+
+.osm .route {
+  stroke-width: 6;
+}
+
+.night.mapbox .osm .ground,
+.mapbox.night .ground {
+  fill: #141a22;
+}
+
+.mapbox.night .bld {
+  fill: #232a33;
+  stroke: #2c343f;
+}
+
+.mapbox.night .osm .street {
+  stroke: #3a434f;
+}
+
+.mapbox.night .osm .street.major {
+  stroke: #4b4f45;
+}
+
+.mapbox.night .slabel.osm {
+  fill: #7d8794;
+  stroke: #141a22;
+}
+
+.mapbox.night .lm text {
+  fill: #c8b27a;
+  stroke: #141a22;
+}
+
+.mapinfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.mapinfo a {
+  font-weight: 700;
+  color: #174ea6;
+}
+
+.mapbox.night .osm .park {
+  fill: #1c2a20;
+}
+
+.mapbox.night .osm .water {
+  fill: #1d3347;
+}
+
+.hide-signs .L-signs,
+.hide-shelters .L-shelters,
+.hide-lm .L-lm,
+.hide-blocked .L-blocked,
+.hide-names .slabel {
+  display: none;
+}
+
+.pin-link {
+  stroke: #2563eb;
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+  pointer-events: none;
+}
+
+.direct {
+  fill: none;
+  stroke: #7c3aed;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.mgn {
+  fill: none;
+  stroke: #f0abfc;
+  stroke-width: 9;
+  pointer-events: none;
+}
+
+#resMap .L-signs,
+.hide-signs .L-sq {
+  display: none;
+}
+
+.sq {
+  transform: scale(var(--zk,1));
+  cursor: pointer;
+}
+
+.sq rect {
+  fill: #15803d;
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.sq .ar {
+  fill: #fff;
+}
+
+.sq text {
+  display: none;
+  fill: #14532d;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 15px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.near .sq text {
+  display: block;
+}
+
+@media (max-width:1000px) {
+  .res-grid>div:first-child>.mapinfo,
+  .res-grid>div:first-child>.legend {
+    display: none !important;
+  }
+}
+
+@media (max-width:680px) {
+  .mapbox {
+    border-radius: 10px;
+  }
+
+  .legend {
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width:640px) {
+  .mapinfo {
+    font-size: 11px;
+  }
+
+  .legend {
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+
+@media (min-width:1001px) {
+  .res-grid>div:first-child>.mapinfo {
+    display: flex !important;
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+
+  .res-grid>div:first-child>.legend {
+    display: flex !important;
+    padding: 12px 4px;
+  }
+
+  .mapbox {
+    border-color: #d5deed;
+    box-shadow: 0 12px 32px #10234b12;
+  }
+
+  #resMap svg.map {
+    height: min(68vh,760px);
+    width: 100%;
+    object-fit: contain;
+  }
+}
