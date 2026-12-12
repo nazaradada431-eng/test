@@ -12,14 +12,22 @@
     .list{display:grid;gap:12px}.item{background:white;border:1px solid #dce4ef;border-radius:14px;padding:18px;box-shadow:0 4px 14px #14294a0a}
     .item h2{font-size:17px;margin:0 0 6px}.meta{color:#64748b;font-size:13px;margin:5px 0 14px}.coords{font-variant-numeric:tabular-nums}
     .actions{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}.approve{background:#15803d;color:white}.reject{background:#fee2e2;color:#991b1b}.back{background:#ffffff20;color:white;text-decoration:none;padding:8px 12px;border-radius:8px}
-    .empty,.error{background:white;border:1px solid #dce4ef;border-radius:14px;padding:24px;color:#64748b}.error{color:#991b1b}.loading{color:#64748b}
+    .empty,.error{background:white;border:1px solid #dce4ef;border-radius:14px;padding:24px;color:#64748b}.error{color:#991b1b}.loading{color:#64748b}.login{max-width:420px;margin:60px auto;background:white;border:1px solid #dce4ef;border-radius:14px;padding:24px}.login input{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:8px;margin:12px 0}.login button{background:#173b70;color:white}.hidden{display:none!important}
   </style>
 </head>
 <body>
   <header><h1>SafePoint · Адмін-панель</h1><a class="back" href="/">Повернутися на карту</a></header>
   <main class="wrap">
+    <section class="login" id="login">
+      <h2 style="margin-top:0">Вхід адміністратора</h2>
+      <p class="muted">Реєстрація не потрібна. Введіть пароль адміністратора.</p>
+      <form id="loginForm"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль адміністратора" required><button type="submit">Увійти</button></form>
+      <p class="error hidden" id="loginError"></p>
+    </section>
+    <section id="adminContent" class="hidden">
     <div class="top"><div><h2 style="margin:0">Заявки на перешкоди</h2><div class="muted">Перевірте інформацію та вирішіть, чи показувати перешкоду всім користувачам.</div></div><span class="count" id="count">Завантаження…</span></div>
     <section class="list" id="list"><p class="loading">Завантаження заявок…</p></section>
+    </section>
   </main>
   <script src="js/admin.js"></script>
 </body>

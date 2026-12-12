@@ -43,3 +43,7 @@ UPDATE map_objects SET approved = TRUE WHERE type IN ('shelter', 'sign') AND app
 CREATE INDEX IF NOT EXISTS idx_map_objects_type ON map_objects(type);
 CREATE INDEX IF NOT EXISTS idx_map_objects_coordinates ON map_objects(latitude, longitude);
 CREATE INDEX IF NOT EXISTS idx_map_objects_visibility ON map_objects(type, approved, rejected, submitted_by);
+
+-- Anonymous obstacle submissions: browser-specific token, no user registration required.
+ALTER TABLE map_objects ADD COLUMN IF NOT EXISTS reporter_token_hash TEXT;
+CREATE INDEX IF NOT EXISTS idx_map_objects_reporter_token ON map_objects(reporter_token_hash);

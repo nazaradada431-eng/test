@@ -23,7 +23,7 @@
     latitude: bounds.lat1 - y / A.D.H * (bounds.lat1 - bounds.lat0),
     longitude: bounds.lon0 + x / A.D.W * (bounds.lon1 - bounds.lon0)
   });
-  let user = null, objects = [], reportMode = false, createType = null;
+  let isAdmin = false, objects = [], reportMode = false, createType = null;
   const dbBlocked = new Set();
   const markerLayer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   markerLayer.setAttribute('class', 'db-objects');
@@ -36,13 +36,9 @@
     .db-sign{fill:#2563eb}.db-obstacle{fill:#dc2626}.db-pending{fill:#d97706}
     .sp-dbbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
     .sp-dbbar button,.sp-dbbar select{font:inherit}.sp-dbpanel{position:fixed;z-index:10010;right:16px;top:76px;width:min(390px,calc(100vw - 32px));max-height:75vh;overflow:auto;background:#fff;color:#172033;border:1px solid #dbe2ec;border-radius:14px;padding:14px;box-shadow:0 12px 40px #0003}
-    .sp-dbpanel[hidden],.sp-auth[hidden]{display:none}.sp-dbpanel h3{margin:0 0 10px}.sp-dbrow{padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px}
+    .sp-dbpanel[hidden]{display:none}.sp-dbpanel h3{margin:0 0 10px}.sp-dbrow{padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px}
     .sp-dbrow button,.sp-dbbar button{border:0;border-radius:8px;padding:7px 10px;background:#e8eef8;cursor:pointer;margin:3px}
     .sp-dbbar .primary,.sp-dbrow .primary{background:#183b72;color:white}
-    .sp-auth{position:fixed;inset:0;z-index:10020;background:#07132999;display:grid;place-items:center;padding:16px}
-    .sp-authbox{width:min(380px,100%);background:white;color:#172033;border-radius:16px;padding:20px}
-    .sp-authbox input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:11px;border:1px solid #ccd5e2;border-radius:8px}
-    .sp-authbox button{margin:5px 5px 0 0;padding:9px 12px;border:0;border-radius:8px;cursor:pointer}
     .sp-dbstatus{font-size:12px;color:#64748b}
   `;
   document.head.appendChild(style);
@@ -50,7 +46,7 @@
   const bar = document.createElement('div');
   bar.className = 'sp-dbbar';
   bar.innerHTML = `<span class="sp-dbstatus" id="spDbStatus">База даних: підключення…</span>
-    <button id="spAuthBtn">Увійти</button><button id="spReportBtn" class="primary">Повідомити про перешкоду</button>
+    <button id="spReportBtn" class="primary">Повідомити про перешкоду</button>
     <button id="spCreateBtn" hidden>Додати укриття / знак</button><button id="spAdminBtn" hidden>Адмін-панель</button>`;
   document.querySelector('main').prepend(bar);
 
@@ -59,23 +55,11 @@
   panel.innerHTML = `<h3>Модерація перешкод</h3><div id="spPendingList"></div><p class="sp-dbstatus">Щоб змінити довіру до укриття, натисніть його маркер на карті.</p><button id="spPanelClose">Закрити</button>`;
   document.body.appendChild(panel);
 
-  const authBox = document.createElement('div');
-  authBox.className = 'sp-auth'; authBox.hidden = true;
-  authBox.innerHTML = `<div class="sp-authbox"><h3 id="spAuthTitle">Вхід у SafePoint</h3>
-    <input id="spEmail" type="email" autocomplete="email" placeholder="Email">
-    <input id="spPassword" type="password" autocomplete="current-password" placeholder="Пароль (від 8 символів)">
-    <div id="spAuthError" role="alert" style="color:#b91c1c;font-size:13px"></div>
-    <button class="primary" id="spAuthSubmit">Увійти</button><button id="spAuthSwitch">Створити акаунт</button><button id="spAuthClose">Скасувати</button>
-  </div>`;
-  document.body.appendChild(authBox);
-  let registerMode = false;
-
   const setStatus = t => { $('#spDbStatus').textContent = t; };
   function authUI() {
-    $('#spAuthBtn').textContent = user ? `${user.email} · Вийти` : 'Увійти';
-    $('#spAdminBtn').hidden = user?.role !== 'admin';
-    $('#spCreateBtn').hidden = user?.role !== 'admin';
-    $('#spReportBtn').textContent = user ? 'Повідомити про перешкоду' : 'Увійти, щоб повідомити';
+    $('#spAdminBtn').hidden = !isAdmin;
+    $('#spCreateBtn').hidden = !isAdmin;
+    $('#spReportBtn').textContent = 'Повідомити про перешкоду';
   }
   async function refreshObjects() {
     const data = await api('/api/objects');
@@ -154,32 +138,10 @@
     const pending=objects.filter(o=>o.type==='obstacle' && !o.approved && !o.rejected);
     $('#spPendingList').innerHTML = pending.length ? pending.map(o=>`<div class="sp-dbrow">
       <b>${esc(o.street)}, ${esc(o.city)}</b><br><span class="sp-dbstatus">${esc(o.id)} · ${new Date(o.created_at).toLocaleString('uk-UA')}</span><br>
-      ${o.submitted_by===user?.id?'Ваше повідомлення':'Повідомлення мешканця'}
-      ${user?.role==='admin'?`<div><button class="primary" data-approve="${esc(o.id)}">Схвалити</button><button data-reject="${esc(o.id)}">Видалити</button></div>`:''}
+      ${isAdmin?`<div><button class="primary" data-approve="${esc(o.id)}">Схвалити</button><button data-reject="${esc(o.id)}">Відхилити</button></div>`:'Ваше повідомлення'}
     </div>`).join('') : '<p>Немає повідомлень, що очікують перевірки.</p>';
   }
 
-  $('#spAuthBtn').onclick = async () => {
-    if(user){
-      await api('/api/auth/logout',{method:'POST'});
-      user=null; await refreshObjects(); authUI(); setStatus('База даних: підключено · гість');
-    } else { authBox.hidden=false; $('#spAuthError').textContent=''; }
-  };
-  $('#spAuthSwitch').onclick=()=>{
-    registerMode=!registerMode;
-    $('#spAuthTitle').textContent=registerMode?'Реєстрація':'Вхід у SafePoint';
-    $('#spAuthSubmit').textContent=registerMode?'Зареєструватися':'Увійти';
-    $('#spAuthSwitch').textContent=registerMode?'У мене вже є акаунт':'Створити акаунт';
-  };
-  $('#spAuthClose').onclick=()=>authBox.hidden=true;
-  $('#spAuthSubmit').onclick=async()=>{
-    try{
-      const email=$('#spEmail').value.trim(),password=$('#spPassword').value;
-      const result=await api(registerMode?'/api/auth/register':'/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});
-      user=result.user; authBox.hidden=true; authUI(); await refreshObjects();
-      setStatus(`База даних: підключено · ${user.role==='admin'?'адміністратор':'користувач'}`);
-    }catch(e){$('#spAuthError').textContent=e.message;}
-  };
   $('#spAdminBtn').onclick=()=>{ window.location.href='/admin'; };
   $('#spCreateBtn').onclick=()=>{
     const kind=prompt('Що додати? Введіть shelter або sign','shelter');
@@ -201,13 +163,12 @@
     }catch(err){A.toast(err.message);}
   });
   $('#spReportBtn').onclick=()=>{
-    if(!user){authBox.hidden=false;return;}
     if(reportMode){reportMode=false;$('#spReportBtn').textContent='Повідомити про перешкоду';A.toast('Режим повідомлення вимкнено');}
     else{reportMode=true;$('#spReportBtn').textContent='Оберіть місце на карті…';A.toast('Натисніть на місце перешкоди на карті');}
   };
   A.map.svg.addEventListener('click',async e=>{
     const marker=e.target.closest('[data-db-id]');
-    if(marker && user?.role==='admin'){
+    if(marker && isAdmin){
       const obj=objects.find(o=>o.id===marker.dataset.dbId);
       if(obj?.type==='shelter'){
         const level=prompt('Рівень довіри: low, medium або high',obj.trust_level||'low');
@@ -245,10 +206,9 @@
   });
   async function init(){
     try{
-      const me=await api('/api/auth/me');
-      user=me.user;
+      try { await api('/api/admin/session'); isAdmin = true; } catch { isAdmin = false; }
       await refreshObjects();
-      authUI();setStatus(`База даних: підключено · ${user?(user.role==='admin'?'адміністратор':'користувач'):'гість'}`);
+      authUI();setStatus('База даних: підключено');
     }catch(e){setStatus('База даних: немає з’єднання з API');A.toast('Не вдалося підключитися до бази даних');}
   }
   init();
